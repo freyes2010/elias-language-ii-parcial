@@ -257,7 +257,10 @@ const irregularItems=[
 ["DO","DID",["DOED","DID","DONE"]],
 ["SAY","SAID",["SAYED","SAID","SAYS"]],
 ["HAVE","HAD",["HAVED","HAD","HAS"]],
-["SEE","SAW",["SEED","SAW","SEEN"]]
+["SEE","SAW",["SEED","SAW","SEEN"]],
+["EAT","ATE",["EATED","ATE","EATEN"]],
+["GIVE","GAVE",["GIVED","GAVE","GIVEN"]],
+["GROW","GREW",["GROWED","GREW","GROWN"]]
 ];
 let irrQueue=[],irrMissed=[],irrIndex=0,irrRound=1,irrAnswered=false,irrOptions=[],irrCorrectIndex=-1,irrLastCorrectIndex=-1;
 function startIrregular(){irrQueue=irregularItems.map((_,i)=>i);irrMissed=[];irrIndex=0;irrRound=1;irrLastCorrectIndex=-1;show('irregular');renderIrregular()}
