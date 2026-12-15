@@ -25,12 +25,13 @@ footer{text-align:center;color:#667;padding:22px}
 .pair-card{padding:15px}.pair-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;text-align:center}.pair-pics b,.pair-pics small{display:block}.pair-pics small{font-size:.88rem;color:#40536a;margin-top:3px}.pair-art{height:130px;border-radius:12px;background-image:url('assets/verb-visual-dictionary.svg');background-size:400% 400%;background-repeat:no-repeat;border:1px solid #cfe2f2}.pair-card p{margin-bottom:0;font-size:.94rem}@media(max-width:600px){.pair-art{height:105px}}.verb-art{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid #cfe2f2;background:#eaf7ff}.pair-image{display:block;width:100%;height:155px;object-fit:cover;border-radius:12px;border:1px solid #cfe2f2;background:#eaf7ff}.pair-pics{align-items:start}</style></head>
 <body>
 <header><h1>LANGUAGE II PARCIAL</h1><p>Grade 3 · Interactive Practice Center</p></header>
-<nav><button onclick="show('home')">HOME</button><button onclick="show('quizzes')">LANGUAGE QUIZZES</button><button onclick="show('verbs')">STUDY VERBS</button><button onclick="startIrregular()">IRREGULAR VERBS</button><button onclick="show('mistakes')">PRACTICE MY MISTAKES</button></nav>
+<nav><button onclick="show('home')">HOME</button><button onclick="show('quizzes')">LANGUAGE QUIZZES</button><button onclick="show('verbs')">STUDY VERBS</button><button onclick="startIrregular()">IRREGULAR VERBS</button><button onclick="show('pronouns')">PRONOUNS</button><button onclick="show('mistakes')">PRACTICE MY MISTAKES</button></nav>
 <main>
 <section id="home" class="panel"><div class="home-hero"><img src="assets/elias-character.webp" alt="Welcome character"><div class="home-copy"><h2>Welcome, Elías!</h2><p>Practice your Language lessons with touch-friendly activities. Choose an area to begin.</p></div></div><div class="grid">
 <button class="tile" onclick="show('quizzes')"><strong>LANGUAGE QUIZZES</strong>Four exam practice sets</button>
 <button class="tile" onclick="show('verbs')"><strong>STUDY VERBS</strong>See verbs and connect them with pictures</button>
 <button class="tile" onclick="startIrregular()"><strong>IRREGULAR VERBS</strong>Practice present and past forms</button>
+<button class="tile" onclick="show('pronouns')"><strong>PRONOUNS</strong>Learn I, me, we, us, he, him, she, her and more</button>
 <button class="tile" onclick="show('mistakes')"><strong>PRACTICE MY MISTAKES</strong>Review grammar skills step by step</button></div></section>
 <section id="quizzes" class="panel hidden"><h2>Choose an exam</h2><div class="grid" id="quizMenu"></div></section>
 <section id="quiz" class="panel hidden"><div class="small" id="quizTitle"></div><div class="bar"><i id="progress"></i></div><p class="small" id="counter"></p><div id="prompt" class="question"></div><div class="options" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div><button id="next" class="primary hidden" onclick="nextQ()">Continue</button></section>
@@ -48,6 +49,27 @@ footer{text-align:center;color:#667;padding:22px}
 <div class="options" id="irrChoices"></div>
 <div class="feedback" id="irrFeedback" aria-live="polite"></div>
 <button id="irrNext" class="primary hidden" onclick="nextIrregular()">Continue</button>
+</section>
+<section id="pronouns" class="panel hidden">
+<h2>PRONOUNS · WHO DOES IT? WHO RECEIVES IT?</h2>
+<p>Pronouns replace names or nouns. Choose the pronoun that matches the job it does in the sentence.</p>
+<div class="grid">
+ <article class="tile"><strong>1. SUBJECT PRONOUNS</strong><p>Who does the action?</p><b>I · you · he · she · it · we · they</b><p><i>My friends and I</i> play. → <b>We</b> play.</p></article>
+ <article class="tile"><strong>2. OBJECT PRONOUNS</strong><p>Who receives the action, or comes after a word like <i>to, for, with</i>?</p><b>me · you · him · her · it · us · them</b><p>The teacher helped <i>my friends and me</i>. → The teacher helped <b>us</b>.</p></article>
+ <article class="tile"><strong>3. POSSESSIVE WORDS</strong><p>Who owns something? These words come before a noun.</p><b>my · your · his · her · its · our · their</b><p>That is Carlos's book. → That is <b>his</b> book.</p></article>
+</div>
+<h3>Remember this example!</h3>
+<div class="tile">
+<p><b>My friends and I</b> went to the park. → <b>We</b> went to the park. (subject: we do the action)</p>
+<p>The teacher spoke to <b>my friends and me</b>. → The teacher spoke to <b>us</b>. (object: the teacher spoke to us)</p>
+<p><b>Tip:</b> Remove “my friends and”. Would you say “I went” or “me went”? Use <b>I</b> in the subject. Would you say “the teacher spoke to I” or “the teacher spoke to me”? Use <b>me</b> as the object.</p>
+</div>
+<h3>Practice time!</h3>
+<p>Choose the pronoun or possessive word that completes each sentence. Incorrect answers will come back for another try.</p>
+<div class="bar"><i id="proProgress"></i></div><p class="small" id="proCounter"></p>
+<div class="question" id="proPrompt"></div><div class="options" id="proChoices"></div>
+<div class="feedback" id="proFeedback" aria-live="polite"></div>
+<button id="proNext" class="primary hidden" onclick="nextPronoun()">Continue</button>
 </section>
 <section id="mistakes" class="panel hidden"><h2>PRACTICE MY MISTAKES</h2><p>Practice the skills that need extra attention: subject–verb agreement, verb tenses, helping verbs, pronouns, and confusing verb pairs.</p><p class="tile"><strong>Remember: Present tense</strong>With he, she, it, or one person/thing, the verb usually ends in <b>-s</b> or <b>-es</b>: “She plays”; “He watches”. With I, you, we, they, or plural subjects, use the base verb: “They play”.</p><div class="grid" id="practiceMenu"></div></section>
 <section id="practice" class="panel hidden"><div class="small" id="practiceTitle"></div><div class="bar"><i id="pProgress"></i></div><p class="small" id="pCounter"></p><div class="question" id="pPrompt"></div><div class="options" id="pChoices"></div><div class="feedback" id="pFeedback" aria-live="polite"></div><button id="pNext" class="primary hidden" onclick="nextPractice()">Continue</button></section>
@@ -279,5 +301,53 @@ function nextIrregular(){
  document.getElementById('irrFeedback').className='feedback good';
  document.getElementById('irrFeedback').textContent='😊 You mastered all five verbs!';
  document.getElementById('irrNext').classList.add('hidden')
+}
+
+const pronounItems=[
+["_____ went to the park. (Replace “My friends and I”.)",["We","Us","They"],0],
+["The teacher helped my friends and _____.",["I","me","we"],1],
+["Tom is my brother. _____ is nine years old.",["He","Him","His"],0],
+["I saw Maria at school. I saw _____.",["she","her","hers"],1],
+["Carlos has a new backpack. It is _____ backpack.",["he","him","his"],2],
+["Mom called Peter and _____.",["I","me","we"],1],
+["The children are ready. _____ are waiting outside.",["They","Them","Their"],0],
+["This is _____ classroom. We learn here every day.",["us","our","we"],1],
+["Sarah and Luis are my friends. I play with _____.",["they","them","their"],1],
+["The dog is hungry. Please give _____ some food.",["it","its","they"],0],
+["_____ am reading a book.",["Me","I","My"],1],
+["That is Ana's pencil. It is _____ pencil.",["she","her","hers"],1],
+["My friends and I are a team. _____ practice together.",["Us","We","Our"],1],
+["The coach spoke to my friends and _____.",["I","me","my"],1],
+["David has a bicycle. The bicycle is _____.",["him","his","he"],1]
+];
+let proQueue=[],proMissed=[],proIndex=0,proRound=1,proAnswered=false,proOptions=[],proCorrect=-1,proLastCorrect=-1;
+function startPronouns(){proQueue=pronounItems.map((_,i)=>i);proMissed=[];proIndex=0;proRound=1;proLastCorrect=-1;show('pronouns');renderPronoun()}
+function renderPronoun(){
+ const q=pronounItems[proQueue[proIndex]];proAnswered=false;
+ proOptions=[...q[1]].sort(()=>Math.random()-.5);proCorrect=proOptions.indexOf(q[1][q[2]]);
+ if(proCorrect===proLastCorrect){const k=proOptions.findIndex((_,i)=>i!==proCorrect);[proOptions[k],proOptions[proCorrect]]=[proOptions[proCorrect],proOptions[k]];proCorrect=k}
+ proLastCorrect=proCorrect;
+ document.getElementById('proCounter').textContent=(proRound===1?'First round':'Reinforcement round '+(proRound-1))+' · Question '+(proIndex+1)+' of '+proQueue.length;
+ document.getElementById('proProgress').style.width=(proIndex/proQueue.length*100)+'%';
+ document.getElementById('proPrompt').textContent=q[0];
+ document.getElementById('proFeedback').textContent='';document.getElementById('proFeedback').className='feedback';
+ document.getElementById('proNext').classList.add('hidden');
+ document.getElementById('proChoices').innerHTML=proOptions.map((a,j)=>'<button onclick="answerPronoun('+j+')">'+a+'</button>').join('')
+}
+function answerPronoun(j){
+ if(proAnswered)return;proAnswered=true;const q=pronounItems[proQueue[proIndex]],ok=j===proCorrect;if(!ok)proMissed.push(proQueue[proIndex]);
+ [...document.querySelectorAll('#proChoices button')].forEach((b,k)=>{b.disabled=true;if(k===proCorrect)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});
+ const fb=document.getElementById('proFeedback');fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'😊 Correct! Well done.':'🙁 Not quite. The best answer is '+q[1][q[2]]+'. We will practice this sentence again at the end.';
+ document.getElementById('proNext').classList.remove('hidden')
+}
+function nextPronoun(){
+ if(proIndex<proQueue.length-1){proIndex++;renderPronoun();return}
+ if(proMissed.length){proQueue=proMissed;proMissed=[];proRound++;proIndex=0;renderPronoun();return}
+ document.getElementById('proCounter').textContent='All pronoun questions mastered';
+ document.getElementById('proProgress').style.width='100%';
+ document.getElementById('proPrompt').innerHTML='<h2>🎉 Great work!</h2><p>You know when to use subject, object, and possessive pronouns.</p>';
+ document.getElementById('proChoices').innerHTML='<button class="primary" onclick="startPronouns()">Practice again</button><button onclick="show(\'home\')">Home</button>';
+ document.getElementById('proFeedback').className='feedback good';document.getElementById('proFeedback').textContent='😊 You mastered this topic!';
+ document.getElementById('proNext').classList.add('hidden')
 }
 </script></body></html>
