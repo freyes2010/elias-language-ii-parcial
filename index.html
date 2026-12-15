@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language II Parcial | Grade 3</title>
+<style>
+:root{--navy:#12386a;--blue:#1769aa;--sky:#eaf5ff;--ink:#1c2b3a;--green:#16865b;--red:#bd3545}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#12386a,#1976b9);color:white;padding:26px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}header p{margin:8px 0 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:14px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+button{border:0;border-radius:12px;padding:13px 17px;font-size:1rem;font-weight:700;cursor:pointer}
+nav button,.primary{background:var(--blue);color:white}button:focus{outline:3px solid #ffbf47;outline-offset:2px}
+main{max-width:1000px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #12386a12}
+h2{color:var(--navy);margin-top:0}.muted{color:#536579}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--sky);border:2px solid #c9e4fa;border-radius:15px;padding:17px;text-align:left;color:var(--navy)}
+.tile strong{display:block;font-size:1.1rem;margin-bottom:5px}.question{font-size:1.2rem;line-height:1.5;font-weight:700}
+.tense{color:#12386a;font-weight:800}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.options button{background:#e8f2fb;color:#12386a;border:2px solid #c5dced;min-height:56px}.options button:disabled{opacity:1}
+.options button.correct{background:#d9f4e8;border-color:var(--green)}.options button.wrong{background:#ffe5e8;border-color:var(--red)}
+.feedback{min-height:32px;margin-top:14px;font-weight:700}.bar{height:10px;background:#e5edf5;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:#1684c7;width:0}
+.small{font-size:.92rem}.hidden{display:none}.verbcard{border:1px solid #cfe2f2;border-radius:15px;overflow:hidden;background:#f8fcff}.verbcard img{width:100%;display:block}.verbcard div{padding:12px}.verbcard h3{margin:0;color:var(--navy)}
+footer{text-align:center;color:#667;padding:22px}
+@media(max-width:600px){.panel{padding:17px}.question{font-size:1.08rem}nav{position:static}}
+</style></head>
+<body>
+<header><h1>LANGUAGE II PARCIAL</h1><p>Grade 3 · Interactive Practice Center</p></header>
+<nav><button onclick="show('home')">HOME</button><button onclick="show('quizzes')">LANGUAGE QUIZZES</button><button onclick="show('verbs')">STUDY VERBS</button><button onclick="show('mistakes')">PRACTICE MY MISTAKES</button></nav>
+<main>
+<section id="home" class="panel"><h2>Welcome, Elías!</h2><p>Practice your Language lessons with touch-friendly activities. Choose an area to begin.</p><div class="grid">
+<button class="tile" onclick="show('quizzes')"><strong>LANGUAGE QUIZZES</strong>Four exam practice sets</button>
+<button class="tile" onclick="show('verbs')"><strong>STUDY VERBS</strong>See verbs and connect them with pictures</button>
+<button class="tile" onclick="show('mistakes')"><strong>PRACTICE MY MISTAKES</strong>Review grammar skills step by step</button></div></section>
+<section id="quizzes" class="panel hidden"><h2>Choose an exam</h2><div class="grid" id="quizMenu"></div></section>
+<section id="quiz" class="panel hidden"><div class="small" id="quizTitle"></div><div class="bar"><i id="progress"></i></div><p class="small" id="counter"></p><div id="prompt" class="question"></div><div class="options" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div><button id="next" class="primary hidden" onclick="nextQ()">Continue</button></section>
+<section id="verbs" class="panel hidden"><h2>VERB VISUAL DICTIONARY</h2><p>Look at each picture. Say the verb aloud, read its meaning, and practice the sentence.</p><div class="grid" id="verbGrid"></div><h2>Important verb pairs</h2><div class="grid">
+<div class="tile"><strong>RAISE / RISE</strong>RAISE = levantar algo: “I raise the flag.”<br>RISE = elevarse / salir: “The sun rises.”</div>
+<div class="tile"><strong>TEACH / LEARN</strong>TEACH = enseñar: “Teachers teach students.”<br>LEARN = aprender: “Students learn new words.”</div>
+<div class="tile"><strong>LIE / LAY</strong>LIE = recostarse: “I lie on the bed.”<br>LAY = colocar algo: “I lay the book on the table.”</div></div></section>
+<section id="mistakes" class="panel hidden"><h2>PRACTICE MY MISTAKES</h2><p>Practice the skills that need extra attention: subject–verb agreement, verb tenses, helping verbs, pronouns, and confusing verb pairs.</p><div class="grid" id="practiceMenu"></div></section>
+<section id="practice" class="panel hidden"><div class="small" id="practiceTitle"></div><div class="bar"><i id="pProgress"></i></div><p class="small" id="pCounter"></p><div class="question" id="pPrompt"></div><div class="options" id="pChoices"></div><div class="feedback" id="pFeedback" aria-live="polite"></div><button id="pNext" class="primary hidden" onclick="nextPractice()">Continue</button></section>
+</main><footer>Language II Parcial · Grade 3</footer>
+<script>
+const quizzes=[
+{name:"Quiz 1 · Past and Future Tense",items:[
+["We ______ a national capital. (want) — <span class='tense'>PAST TENSE</span>",["want","wanted","will want"],1],
+["George Washington ______ the capital on a river. (locate) — <span class='tense'>PAST TENSE</span>",["locate","located","will locate"],1],
+["Many people ______ the new city. (plan) — <span class='tense'>PAST TENSE</span>",["plan","planned","will plan"],1],
+["We ______ our nation's capital next fall. (visit) — <span class='tense'>FUTURE TENSE</span>",["visit","visited","will visit"],2],
+["The capital ______ in the nation's center in 1791. (rest) — <span class='tense'>PAST TENSE</span>",["rests","rested","will rest"],1],
+["The Constitution (created, create, will create) the Supreme Court many years ago.",["created","create","will create"],0],
+["The Supreme Court still (will decide, decided, decides) important issues.",["will decide","decided","decides"],2],
+["The President (select, selected, will select) a new Supreme Court judge in the future.",["select","selected","will select"],2],
+["The Senate (vote, voted, will vote) on the President's choice next week.",["vote","voted","will vote"],2],
+["Judge Sandra Day O'Connor (lives, lived, will live) in Arizona in the 1980s.",["lives","lived","will live"],1],
+["Mr. Anderson (see, saw) many different schools on his trip to China last summer.",["see","saw"],1],
+["He (come, came) to our school yesterday.",["come","came"],1],
+["Mr. Anderson (have, had) pictures of different schools in China.",["have","had"],1],
+["One community (had, have) a special festival.",["had","have"],0],
+["The people (did, done) a play about their past.",["did","done"],0],
+["Many new people ______ to live here last year. (come)",["come","came","will come"],1],
+["Community leaders ______ we needed a new school. (say)",["say","said","will say"],1],
+["They ______ a study about our community. (do)",["do","did","will do"],1],
+["I ______ workers building our new school. (see)",["see","saw","will see"],1],
+["Yesterday I ______ a great idea for how to decorate our school lunchroom. (have)",["have","had","will have"],1]
+]},
+{name:"Quiz 2 · Main and Helping Verbs, Contractions, Verb Tenses",items:[
+["Chim’s family can still ______ traditions from Vietnam, too. Which is the helping verb?",["can","follow"],0],
+["They have built a home in New York. Which is the main verb?",["have","built"],1],
+["Kimi’s parents have prepared special dishes. Which is the helping verb?",["have","prepared"],0],
+["They will give Chim a red envelope. Which is the main verb?",["will","give"],1],
+["He should act delighted to get an envelope. Which is the helping verb?",["should","act"],0],
+["Chim and his parents are wearing new clothes. Which is the main verb?",["are","wearing"],1],
+["His father is now handing him the red envelope. Which is the helping verb?",["is","handing"],0],
+["DeShay can enjoy honoring her African American traditions. Identify the helping verb.",["can","enjoy","honoring"],0],
+["Kwanzaa is ending on New Year's Day. Identify the helping verb.",["is","ending","Day"],0],
+["DeShay has lit a candle on each day of Kwanzaa. Identify the helping verb.",["has","lit","candle"],0],
+["She will light the last candle today. Identify the helping verb.",["will","light","candle"],0],
+["DeShay and her brother have already helped prepare the feast. Identify the helping verb.",["have","helped","prepare"],0],
+["isn't = ?",["is not","is now","it is"],0],["shouldn't = ?",["should not","should now","would not"],0],
+["doesn't = ?",["does not","did not","does now"],0],["wasn't = ?",["was not","were not","will not"],0],
+["have not = ?",["haven't","hasn't","hadn't"],0],["are not = ?",["aren't","isn't","weren't"],0],
+["could not = ?",["couldn't","wouldn't","shouldn't"],0],["were not = ?",["weren't","wasn't","aren't"],0],
+["People make important decisions by voting. The verb shows:",["Present","Past","Future"],0],
+["Congress changed the voting age to eighteen in 1971. The verb shows:",["Present","Past","Future"],1],
+["Every four years citizens will choose the President. The verb shows:",["Present","Past","Future"],2],
+["People shouted out their votes in colonial times. The verb shows:",["Present","Past","Future"],1],
+["Most voters use voting machines now. The verb shows:",["Present","Past","Future"],0],
+["Soon people will vote on home computers. The verb shows:",["Present","Past","Future"],2]
+]},
+{name:"Quiz 3 · Present Tense and Subject–Verb Agreement",items:[
+["One person (push, pushes) a cart.",["push","pushes"],1],
+["Some children (join, joins) groups to help their communities.",["join","joins"],0],
+["Reka (pick, picks) up trash in the park.",["pick","picks"],1],
+["They also (draw, draws) pictures.",["draw","draws"],0],
+["The people in the neighborhood (recognize, recognizes) the children's hard work.",["recognize","recognizes"],0],
+["The announcement: subject type?",["Singular (S)","Plural (P)"],0],
+["The announcement (tell, tells) why the project is important.",["tell","tells"],1],
+["Some citizens: subject type?",["Singular (S)","Plural (P)"],1],
+["Some citizens (interest, interests) other people in important projects.",["interest","interests"],0],
+["I: subject type?",["Singular (S)","Plural (P)"],0],
+["I (write, writes) letters to the newspaper.",["write","writes"],0],
+["They: subject type?",["Singular (S)","Plural (P)"],1],
+["They (put, puts) up announcements.",["put","puts"],0],
+["Many citizens: subject type?",["Singular (S)","Plural (P)"],1],
+["Many citizens (attend, attends) government meetings.",["attend","attends"],0],
+["Governors will discuss laws for their states. Verb tense?",["Past","Future"],1],
+["They helped state parks. Verb tense?",["Past","Future"],0],
+["The state lawmakers will vote on the laws. Verb tense?",["Past","Future"],1],
+["They discussed state roads. Verb tense?",["Past","Future"],0],
+["They provided money for schools last year. Verb tense?",["Past","Future"],0],
+["The President will approve new laws. Verb tense?",["Past","Future"],1],
+["She explained about the President's many jobs. Verb tense?",["Past","Future"],0],
+["Presidents visited other countries in the past. Verb tense?",["Past","Future"],0],
+["Our next President will listen to citizens, too. Verb tense?",["Past","Future"],1],
+["The President will talk on television to the nation tonight. Verb tense?",["Past","Future"],1]
+]},
+{name:"Quiz 4 · Raise/Rise, Teach/Learn, Lie/Lay and Pronouns",items:[
+["We (raise, rise) for “The Star-Spangled Banner.”",["raise","rise"],1],
+["The song (teaches, learns) us about our flag.",["teaches","learns"],0],
+["(Lie, Lay) your coat on the chair.",["Lie","Lay"],1],
+["(Raise, Rise) your hand to salute the flag.",["Raise","Rise"],0],
+["A plaque (lies, lays) next to the flagpole.",["lies","lays"],0],
+["“Anna can see Mercury,” said Anna. Replace the underlined name with a pronoun.",["I","She","They"],1],
+["“Point out Mercury to Will,” said Will. Replace Will with a pronoun.",["me","him","they"],1],
+["Anna showed Will where to look. Replace Will with a pronoun.",["him","her","them"],0],
+["Then Will could see the planet, too. Replace Will with a pronoun.",["he","she","they"],0],
+["Later the children saw Jupiter and Mars. Replace the underlined words with a pronoun.",["he","it","they"],2],
+["Nine planets move in our sky. They move around the sun. Pronoun?",["They","Nine","sun"],0],
+["Earth is a planet. It moves around the sun. Pronoun?",["Earth","It","sun"],1],
+["Silvia and Todd know that the planets are different sizes. They know that some planets are quite large. Pronoun?",["They","Silvia","planets"],0],
+["Venus and Mars are the closest planets to Earth. Silvia saw them without a telescope. Pronoun?",["Venus","them","Silvia"],1],
+["Silvia's brother looked for the smallest planet. He saw Mercury with Silvia's telescope. Pronoun?",["Mercury","He","telescope"],1],
+["My classmates and I made a model of our solar system. Replace the underlined words.",["We","They","It"],0],
+["The model showed the sun and the planets. Replace the underlined words.",["him","it","them"],2],
+["Nancy wanted to make the model of Jupiter. Replace Nancy.",["he","she","they"],1],
+["We worked on the rings for a long time. Replace the underlined words.",["it","them","her"],1],
+["Finally, the rings were finished. Replace the underlined words.",["it","they","them"],1]
+]}
+];
+const verbs=[
+["RUN","correr","I run in the park.","Yo corro en el parque.",0,0],
+["JUMP","saltar","The boy can jump.","El niño puede saltar.",1,0],
+["SWIM","nadar","I swim in the pool.","Yo nado en la piscina.",2,0],
+["WRITE","escribir","I write in my notebook.","Escribo en mi cuaderno.",3,0],
+["READ","leer","I read a book.","Leo un libro.",0,1],
+["CLIMB","trepar","The boy can climb a tree.","El niño puede trepar un árbol.",1,1],
+["THROW","lanzar","I throw the ball.","Lanzo la pelota.",2,1],
+["CATCH","atrapar","I catch the ball.","Atrapo la pelota.",3,1],
+["RAISE","levantar","I raise the flag.","Levanto la bandera.",0,2],
+["RISE","elevarse / salir","The sun rises.","El sol sale.",1,2],
+["TEACH","enseñar","Teachers teach students.","Los maestros enseñan a los estudiantes.",2,2],
+["LEARN","aprender","Children learn new things.","Los niños aprenden cosas nuevas.",3,2],
+["LIE","recostarse","I lie on the bed.","Me recuesto en la cama.",0,3],
+["LAY","colocar","I lay the book on the table.","Coloco el libro sobre la mesa.",2,3]
+];
+let qi=0,idx=0,score=0,answered=false,pi=0,pa=0,ps=0,practiceItems=[];
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+document.getElementById('quizMenu').innerHTML=quizzes.map((q,i)=>'<button class="tile" onclick="startQuiz('+i+')"><strong>'+q.name+'</strong>'+q.items.length+' questions</button>').join('');
+function startQuiz(i){qi=i;idx=0;score=0;show('quiz');renderQ()}
+function renderQ(){let q=quizzes[qi].items[idx];answered=false;document.getElementById('quizTitle').textContent=quizzes[qi].name;document.getElementById('counter').textContent='Question '+(idx+1)+' of '+quizzes[qi].items.length+' · Score '+score;document.getElementById('progress').style.width=(idx/quizzes[qi].items.length*100)+'%';document.getElementById('prompt').innerHTML=q[0];document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');document.getElementById('choices').innerHTML=q[1].map((a,j)=>'<button onclick="answer('+j+')">'+a+'</button>').join('')}
+function answer(j){if(answered)return;answered=true;let q=quizzes[qi].items[idx],ok=j===q[2];if(ok)score++;[...document.querySelectorAll('#choices button')].forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('correct');else if(k===j)b.classList.add('wrong')});document.getElementById('feedback').textContent=ok?'Correct! Well done.':'Not quite. Review the highlighted correct answer.';document.getElementById('counter').textContent='Question '+(idx+1)+' of '+quizzes[qi].items.length+' · Score '+score;document.getElementById('next').textContent=idx===qzlen()-1?'See results':'Continue';document.getElementById('next').classList.remove('hidden')}
+function qzlen(){return quizzes[qi].items.length}
+function nextQ(){if(idx<qzlen()-1){idx++;renderQ()}else{document.getElementById('prompt').innerHTML='<h2>Quiz completed!</h2><p>You scored <strong>'+score+' / '+qzlen()+'</strong> ('+Math.round(score/qzlen()*100)+'%).</p>';document.getElementById('choices').innerHTML='<button class="primary" onclick="startQuiz('+qi+')">Try again</button><button onclick="show(\'quizzes\')">Choose another quiz</button>';document.getElementById('feedback').textContent='Great effort. Keep practicing!';document.getElementById('next').classList.add('hidden');document.getElementById('progress').style.width='100%'}}
+const pic='/assets/verb-visual-dictionary.png';
+document.getElementById('verbGrid').innerHTML=verbs.map(v=>'<article class="verbcard"><img src="'+pic+'" alt="Illustrated action: '+v[0]+'" style="object-fit:cover;object-position:'+((v[4]*33.333)+16.6)+'% '+((v[5]*25)+12.5)+'%;height:145px"><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
+const practices=[
+["Subject–verb agreement",[["One person (push, pushes) a cart.",["push","pushes"],1],["Some children (join, joins) the group.",["join","joins"],0],["The announcement (tell, tells) why it matters.",["tell","tells"],1],["They (put, puts) up announcements.",["put","puts"],0]]],
+["Present, past and future",[["Congress changed the voting age in 1971.",["Present","Past","Future"],1],["People make decisions by voting.",["Present","Past","Future"],0],["Soon people will vote online.",["Present","Past","Future"],2]]],
+["Helping verbs",[["They have built a home. Helping verb?",["have","built"],0],["She will light the candle. Helping verb?",["will","light"],0],["He should act delighted. Helping verb?",["should","act"],0]]],
+["Pronouns",[["Nancy wanted to make a model. Replace Nancy.",["he","she","they"],1],["The children saw the planets. Replace the children.",["he","she","they"],2],["The model showed the planets. Replace the planets.",["it","them","him"],1]]],
+["Confusing verb pairs",[["We (raise, rise) for the anthem.",["raise","rise"],1],["The song (teaches, learns) us.",["teaches","learns"],0],["(Lie, Lay) your coat on the chair.",["Lie","Lay"],1],["The sun (raises, rises) in the morning.",["raises","rises"],1],["A teacher (teaches, learns) a student.",["teaches","learns"],0]]]
+];
+document.getElementById('practiceMenu').innerHTML=practices.map((p,i)=>'<button class="tile" onclick="startPractice('+i+')"><strong>'+p[0]+'</strong>Practice with short questions</button>').join('');
+function startPractice(i){pi=i;pa=0;ps=0;practiceItems=practices[i][1];show('practice');renderPractice()}
+function renderPractice(){let q=practiceItems[pa];document.getElementById('practiceTitle').textContent=practices[pi][0];document.getElementById('pCounter').textContent='Question '+(pa+1)+' of '+practiceItems.length;document.getElementById('pProgress').style.width=(pa/practiceItems.length*100)+'%';document.getElementById('pPrompt').textContent=q[0];document.getElementById('pFeedback').textContent='';document.getElementById('pNext').classList.add('hidden');document.getElementById('pChoices').innerHTML=q[1].map((a,j)=>'<button onclick="pAnswer('+j+')">'+a+'</button>').join('')}
+function pAnswer(j){let q=practiceItems[pa];[...document.querySelectorAll('#pChoices button')].forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('correct');else if(k===j)b.classList.add('wrong')});if(j===q[2])ps++;document.getElementById('pFeedback').textContent=j===q[2]?'Correct!':'Review the highlighted answer.';document.getElementById('pNext').textContent=pa===practiceItems.length-1?'See results':'Continue';document.getElementById('pNext').classList.remove('hidden')}
+function nextPractice(){if(pa<practiceItems.length-1){pa++;renderPractice()}else{document.getElementById('pPrompt').innerHTML='<h2>Practice completed!</h2><p>Your score: '+ps+' / '+practiceItems.length+'</p>';document.getElementById('pChoices').innerHTML='<button class="primary" onclick="startPractice('+pi+')">Practice again</button><button onclick="show(\'mistakes\')">Back to practice topics</button>';document.getElementById('pFeedback').textContent='Keep learning!';document.getElementById('pNext').classList.add('hidden');document.getElementById('pProgress').style.width='100%'}}
+</script></body></html>
