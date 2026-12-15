@@ -18,7 +18,7 @@ h2{color:var(--navy);margin-top:0}.muted{color:#536579}.grid{display:grid;grid-t
 .tense{color:#12386a;font-weight:800}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
 .options button{background:#e8f2fb;color:#12386a;border:2px solid #c5dced;min-height:56px}.options button:disabled{opacity:1}
 .options button.correct{background:#d9f4e8;border-color:var(--green)}.options button.wrong{background:#ffe5e8;border-color:var(--red)}
-.feedback{min-height:32px;margin-top:14px;font-weight:700}.bar{height:10px;background:#e5edf5;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:#1684c7;width:0}
+.feedback{min-height:42px;margin-top:14px;font-weight:800;font-size:1.12rem}.feedback.good{color:#16865b}.feedback.bad{color:#bd3545}.bar{height:10px;background:#e5edf5;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:#1684c7;width:0}
 .small{font-size:.92rem}.hidden{display:none}.verbcard{border:1px solid #cfe2f2;border-radius:15px;overflow:hidden;background:#f8fcff}.verbcard img{width:100%;display:block}.verbcard div{padding:12px}.verbcard h3{margin:0;color:var(--navy)}
 footer{text-align:center;color:#667;padding:22px}
 @media(max-width:600px){.panel{padding:17px}.question{font-size:1.08rem}nav{position:static}}
@@ -149,14 +149,15 @@ const verbs=[
 ["LIE","recostarse","I lie on the bed.","Me recuesto en la cama.",0,3],
 ["LAY","colocar","I lay the book on the table.","Coloco el libro sobre la mesa.",2,3]
 ];
-let qi=0,idx=0,score=0,answered=false,pi=0,pa=0,ps=0,practiceItems=[];
+let qi=0,idx=0,answered=false,quizQueue=[],roundMissed=[],roundNo=1,pi=0,pa=0,ps=0,practiceItems=[];
 function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
 document.getElementById('quizMenu').innerHTML=quizzes.map((q,i)=>'<button class="tile" onclick="startQuiz('+i+')"><strong>'+q.name+'</strong>'+q.items.length+' questions</button>').join('');
-function startQuiz(i){qi=i;idx=0;score=0;show('quiz');renderQ()}
-function renderQ(){let q=quizzes[qi].items[idx];answered=false;document.getElementById('quizTitle').textContent=quizzes[qi].name;document.getElementById('counter').textContent='Question '+(idx+1)+' of '+quizzes[qi].items.length+' · Score '+score;document.getElementById('progress').style.width=(idx/quizzes[qi].items.length*100)+'%';document.getElementById('prompt').innerHTML=q[0];document.getElementById('feedback').textContent='';document.getElementById('next').classList.add('hidden');document.getElementById('choices').innerHTML=q[1].map((a,j)=>'<button onclick="answer('+j+')">'+a+'</button>').join('')}
-function answer(j){if(answered)return;answered=true;let q=quizzes[qi].items[idx],ok=j===q[2];if(ok)score++;[...document.querySelectorAll('#choices button')].forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('correct');else if(k===j)b.classList.add('wrong')});document.getElementById('feedback').textContent=ok?'Correct! Well done.':'Not quite. Review the highlighted correct answer.';document.getElementById('counter').textContent='Question '+(idx+1)+' of '+quizzes[qi].items.length+' · Score '+score;document.getElementById('next').textContent=idx===qzlen()-1?'See results':'Continue';document.getElementById('next').classList.remove('hidden')}
+function startQuiz(i){qi=i;idx=0;roundNo=1;quizQueue=quizzes[i].items.map((_,n)=>n);roundMissed=[];show('quiz');renderQ()}
+function renderQ(){let q=quizzes[qi].items[quizQueue[idx]];answered=false;document.getElementById('quizTitle').textContent=quizzes[qi].name;document.getElementById('counter').textContent=(roundNo===1?'First round':'Reinforcement round '+(roundNo-1))+' · Question '+(idx+1)+' of '+quizQueue.length;document.getElementById('progress').style.width=(idx/quizQueue.length*100)+'%';document.getElementById('prompt').innerHTML=q[0];let fb=document.getElementById('feedback');fb.textContent='';fb.className='feedback';document.getElementById('next').classList.add('hidden');document.getElementById('choices').innerHTML=q[1].map((a,j)=>'<button onclick="answer('+j+')">'+a+'</button>').join('')}
+function answer(j){if(answered)return;answered=true;let qIndex=quizQueue[idx],q=quizzes[qi].items[qIndex],ok=j===q[2];if(!ok)roundMissed.push(qIndex);[...document.querySelectorAll('#choices button')].forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('correct');else if(k===j)b.classList.add('wrong')});let fb=document.getElementById('feedback');fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'😊 Correct! Well done.':'🙁 Not quite. Let’s try this question again at the end.';document.getElementById('next').textContent='Continue';document.getElementById('next').classList.remove('hidden')}
 function qzlen(){return quizzes[qi].items.length}
-function nextQ(){if(idx<qzlen()-1){idx++;renderQ()}else{document.getElementById('prompt').innerHTML='<h2>Quiz completed!</h2><p>You scored <strong>'+score+' / '+qzlen()+'</strong> ('+Math.round(score/qzlen()*100)+'%).</p>';document.getElementById('choices').innerHTML='<button class="primary" onclick="startQuiz('+qi+')">Try again</button><button onclick="show(\'quizzes\')">Choose another quiz</button>';document.getElementById('feedback').textContent='Great effort. Keep practicing!';document.getElementById('next').classList.add('hidden');document.getElementById('progress').style.width='100%'}}
+function nextQ(){if(idx<quizQueue.length-1){idx++;renderQ();return}if(roundMissed.length){quizQueue=roundMissed;roundMissed=[];roundNo++;idx=0;renderQ();return}document.getElementById('counter').textContent='Mastery achieved';document.getElementById('progress').style.width='100%';document.getElementById('prompt').innerHTML='<h2>🎉 Quiz completed!</h2><p>You answered every question correctly. Excellent learning, Elías!</p>';document.getElementById('choices').innerHTML='<button class="primary" onclick="startQuiz('+qi+')">Practice again</button><button onclick="show(\\'quizzes\\')">Choose another quiz</button>';let fb=document.getElementById('feedback');fb.className='feedback good';fb.textContent='😊 Great job! You have mastered this quiz.';document.getElementById('next').classList.add('hidden')}
+
 const pic='assets/verb-visual-dictionary.svg';
 document.getElementById('verbGrid').innerHTML='<div class="verbcard" style="grid-column:1/-1"><img src="'+pic+'" alt="Fourteen illustrated verb flashcards" style="width:100%;height:auto;object-fit:contain"></div>'+verbs.map(v=>'<article class="verbcard"><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
 const practices=[
@@ -164,7 +165,14 @@ const practices=[
 ["One person (push, pushes) a cart.",["push","pushes"],1],
 ["Some children (join, joins) groups to help their communities.",["join","joins"],0],
 ["The announcement (tell, tells) why the project is important.",["tell","tells"],1],
-["Many citizens (attend, attends) government meetings.",["attend","attends"],0]
+["Many citizens (attend, attends) government meetings.",["attend","attends"],0],
+["The boy (play, plays) soccer after school.",["play","plays"],1],
+["She (watch, watches) the birds in the garden.",["watch","watches"],1],
+["My teacher (teach, teaches) English every day.",["teach","teaches"],1],
+["Tom (go, goes) to school by bus.",["go","goes"],1],
+["The dog (wash, washes) its paws.",["wash","washes"],1],
+["Birds (fly, flies) in the sky.",["fly","flies"],0],
+["Elías and Ana (study, studies) together.",["study","studies"],0]
 ]],
 ["Present, past and future",[
 ["People make important decisions by voting.",["Present","Past","Future"],0],
