@@ -94,16 +94,11 @@ const quizzes=[
 ["Reka (pick, picks) up trash in the park.",["pick","picks"],1],
 ["They also (draw, draws) pictures.",["draw","draws"],0],
 ["The people in the neighborhood (recognize, recognizes) the children's hard work.",["recognize","recognizes"],0],
-["The announcement: subject type?",["Singular (S)","Plural (P)"],0],
-["The announcement (tell, tells) why the project is important.",["tell","tells"],1],
-["Some citizens: subject type?",["Singular (S)","Plural (P)"],1],
-["Some citizens (interest, interests) other people in important projects.",["interest","interests"],0],
-["I: subject type?",["Singular (S)","Plural (P)"],0],
-["I (write, writes) letters to the newspaper.",["write","writes"],0],
-["They: subject type?",["Singular (S)","Plural (P)"],1],
-["They (put, puts) up announcements.",["put","puts"],0],
-["Many citizens: subject type?",["Singular (S)","Plural (P)"],1],
-["Many citizens (attend, attends) government meetings.",["attend","attends"],0],
+["The announcement is (Singular or Plural) and the correct verb is:",["Singular (S) — tell","Singular (S) — tells","Plural (P) — tell"],1],
+["Some citizens are (Singular or Plural) and the correct verb is:",["Singular (S) — interests","Plural (P) — interest","Plural (P) — interests"],1],
+["I is (Singular or Plural) and the correct verb is:",["Singular (S) — write","Singular (S) — writes","Plural (P) — write"],0],
+["They are (Singular or Plural) and the correct verb is:",["Singular (S) — puts","Plural (P) — put","Plural (P) — puts"],1],
+["Many citizens are (Singular or Plural) and the correct verb is:",["Singular (S) — attends","Plural (P) — attend","Plural (P) — attends"],1],
 ["Governors will discuss laws for their states. Verb tense?",["Past","Future"],1],
 ["They helped state parks. Verb tense?",["Past","Future"],0],
 ["The state lawmakers will vote on the laws. Verb tense?",["Past","Future"],1],
@@ -132,7 +127,7 @@ const quizzes=[
 ["Venus and Mars are the closest planets to Earth. Silvia saw them without a telescope. Pronoun?",["Venus","them","Silvia"],1],
 ["Silvia's brother looked for the smallest planet. He saw Mercury with Silvia's telescope. Pronoun?",["Mercury","He","telescope"],1],
 ["My classmates and I made a model of our solar system. Replace the underlined words.",["We","They","It"],0],
-["The model showed the sun and the planets. Replace the underlined words.",["him","it","them"],2],
+["The model showed the sun and the planets. Replace the underlined words.",["it","they","them"],1],
 ["Nancy wanted to make the model of Jupiter. Replace Nancy.",["he","she","they"],1],
 ["We worked on the rings for a long time. Replace the underlined words.",["it","them","her"],1],
 ["Finally, the rings were finished. Replace the underlined words.",["it","they","them"],1]
@@ -162,8 +157,8 @@ function renderQ(){let q=quizzes[qi].items[idx];answered=false;document.getEleme
 function answer(j){if(answered)return;answered=true;let q=quizzes[qi].items[idx],ok=j===q[2];if(ok)score++;[...document.querySelectorAll('#choices button')].forEach((b,k)=>{b.disabled=true;if(k===q[2])b.classList.add('correct');else if(k===j)b.classList.add('wrong')});document.getElementById('feedback').textContent=ok?'Correct! Well done.':'Not quite. Review the highlighted correct answer.';document.getElementById('counter').textContent='Question '+(idx+1)+' of '+quizzes[qi].items.length+' · Score '+score;document.getElementById('next').textContent=idx===qzlen()-1?'See results':'Continue';document.getElementById('next').classList.remove('hidden')}
 function qzlen(){return quizzes[qi].items.length}
 function nextQ(){if(idx<qzlen()-1){idx++;renderQ()}else{document.getElementById('prompt').innerHTML='<h2>Quiz completed!</h2><p>You scored <strong>'+score+' / '+qzlen()+'</strong> ('+Math.round(score/qzlen()*100)+'%).</p>';document.getElementById('choices').innerHTML='<button class="primary" onclick="startQuiz('+qi+')">Try again</button><button onclick="show(\'quizzes\')">Choose another quiz</button>';document.getElementById('feedback').textContent='Great effort. Keep practicing!';document.getElementById('next').classList.add('hidden');document.getElementById('progress').style.width='100%'}}
-const pic='/assets/verb-visual-dictionary.png';
-document.getElementById('verbGrid').innerHTML=verbs.map(v=>'<article class="verbcard"><img src="'+pic+'" alt="Illustrated action: '+v[0]+'" style="object-fit:cover;object-position:'+((v[4]*33.333)+16.6)+'% '+((v[5]*25)+12.5)+'%;height:145px"><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
+const pic='/assets/verb-visual-dictionary.svg';
+document.getElementById('verbGrid').innerHTML='<div class="verbcard" style="grid-column:1/-1"><img src="'+pic+'" alt="Fourteen illustrated verb flashcards" style="width:100%;height:auto;object-fit:contain"></div>'+verbs.map(v=>'<article class="verbcard"><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
 const practices=[
 ["Subject–verb agreement",[["One person (push, pushes) a cart.",["push","pushes"],1],["Some children (join, joins) the group.",["join","joins"],0],["The announcement (tell, tells) why it matters.",["tell","tells"],1],["They (put, puts) up announcements.",["put","puts"],0]]],
 ["Present, past and future",[["Congress changed the voting age in 1971.",["Present","Past","Future"],1],["People make decisions by voting.",["Present","Past","Future"],0],["Soon people will vote online.",["Present","Past","Future"],2]]],
