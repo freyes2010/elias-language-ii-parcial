@@ -19,7 +19,7 @@ h2{color:var(--navy);margin-top:0}.muted{color:#536579}.grid{display:grid;grid-t
 .options button{background:#e8f2fb;color:#12386a;border:2px solid #c5dced;min-height:56px}.options button:disabled{opacity:1}
 .options button.correct{background:#d9f4e8;border-color:var(--green)}.options button.wrong{background:#ffe5e8;border-color:var(--red)}
 .feedback{min-height:42px;margin-top:14px;font-weight:800;font-size:1.12rem}.feedback.good{color:#16865b}.feedback.bad{color:#bd3545}.bar{height:10px;background:#e5edf5;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:#1684c7;width:0}
-.small{font-size:.92rem}.hidden{display:none}.verbcard{border:1px solid #cfe2f2;border-radius:15px;overflow:hidden;background:#f8fcff}.verbcard img{width:100%;display:block}.verbcard div{padding:12px}.verbcard h3{margin:0;color:var(--navy)}
+.small{font-size:.92rem}.hidden{display:none}.verbcard{border:1px solid #cfe2f2;border-radius:15px;overflow:hidden;background:#f8fcff}.verb-art{width:100%;aspect-ratio:1.08;background-image:url('assets/verb-visual-dictionary.svg');background-size:400% 400%;background-repeat:no-repeat;background-color:#eaf7ff}.verbcard div{padding:12px}.verbcard h3{margin:0;color:var(--navy)}
 footer{text-align:center;color:#667;padding:22px}
 @media(max-width:600px){.panel{padding:17px}.question{font-size:1.08rem}nav{position:static}}
 </style></head>
@@ -37,7 +37,7 @@ footer{text-align:center;color:#667;padding:22px}
 <div class="tile"><strong>RAISE / RISE</strong>RAISE = levantar algo: “I raise the flag.”<br>RISE = elevarse / salir: “The sun rises.”</div>
 <div class="tile"><strong>TEACH / LEARN</strong>TEACH = enseñar: “Teachers teach students.”<br>LEARN = aprender: “Students learn new words.”</div>
 <div class="tile"><strong>LIE / LAY</strong>LIE = recostarse: “I lie on the bed.”<br>LAY = colocar algo: “I lay the book on the table.”</div></div></section>
-<section id="mistakes" class="panel hidden"><h2>PRACTICE MY MISTAKES</h2><p>Practice the skills that need extra attention: subject–verb agreement, verb tenses, helping verbs, pronouns, and confusing verb pairs.</p><div class="grid" id="practiceMenu"></div></section>
+<section id="mistakes" class="panel hidden"><h2>PRACTICE MY MISTAKES</h2><p>Practice the skills that need extra attention: subject–verb agreement, verb tenses, helping verbs, pronouns, and confusing verb pairs.</p><p class="tile"><strong>Remember: Present tense</strong>With he, she, it, or one person/thing, the verb usually ends in <b>-s</b> or <b>-es</b>: “She plays”; “He watches”. With I, you, we, they, or plural subjects, use the base verb: “They play”.</p><div class="grid" id="practiceMenu"></div></section>
 <section id="practice" class="panel hidden"><div class="small" id="practiceTitle"></div><div class="bar"><i id="pProgress"></i></div><p class="small" id="pCounter"></p><div class="question" id="pPrompt"></div><div class="options" id="pChoices"></div><div class="feedback" id="pFeedback" aria-live="polite"></div><button id="pNext" class="primary hidden" onclick="nextPractice()">Continue</button></section>
 </main><footer>Language II Parcial · Grade 3</footer>
 <script>
@@ -159,7 +159,7 @@ function qzlen(){return quizzes[qi].items.length}
 function nextQ(){if(idx<quizQueue.length-1){idx++;renderQ();return}if(roundMissed.length){quizQueue=roundMissed;roundMissed=[];roundNo++;idx=0;renderQ();return}document.getElementById('counter').textContent='Mastery achieved';document.getElementById('progress').style.width='100%';document.getElementById('prompt').innerHTML='<h2>🎉 Quiz completed!</h2><p>You answered every question correctly. Excellent learning, Elías!</p>';document.getElementById('choices').innerHTML='<button class="primary" onclick="startQuiz('+qi+')">Practice again</button><button onclick="show(\\'quizzes\\')">Choose another quiz</button>';let fb=document.getElementById('feedback');fb.className='feedback good';fb.textContent='😊 Great job! You have mastered this quiz.';document.getElementById('next').classList.add('hidden')}
 
 const pic='assets/verb-visual-dictionary.svg';
-document.getElementById('verbGrid').innerHTML='<div class="verbcard" style="grid-column:1/-1"><img src="'+pic+'" alt="Fourteen illustrated verb flashcards" style="width:100%;height:auto;object-fit:contain"></div>'+verbs.map(v=>'<article class="verbcard"><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
+document.getElementById('verbGrid').innerHTML=verbs.map(v=>'<article class="verbcard"><div class="verb-art" role="img" aria-label="Illustration: '+v[0].toLowerCase()+'" style="background-position:'+((v[4]/3)*100)+'% '+((v[5]/3)*100)+'%"></div><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
 const practices=[
 ["Subject–verb agreement",[
 ["One person (push, pushes) a cart.",["push","pushes"],1],
