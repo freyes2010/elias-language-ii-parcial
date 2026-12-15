@@ -25,12 +25,12 @@ footer{text-align:center;color:#667;padding:22px}
 .pair-card{padding:15px}.pair-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;text-align:center}.pair-pics b,.pair-pics small{display:block}.pair-pics small{font-size:.88rem;color:#40536a;margin-top:3px}.pair-art{height:130px;border-radius:12px;background-image:url('assets/verb-visual-dictionary.svg');background-size:400% 400%;background-repeat:no-repeat;border:1px solid #cfe2f2}.pair-card p{margin-bottom:0;font-size:.94rem}@media(max-width:600px){.pair-art{height:105px}}.verb-art{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid #cfe2f2;background:#eaf7ff}.pair-image{display:block;width:100%;height:155px;object-fit:cover;border-radius:12px;border:1px solid #cfe2f2;background:#eaf7ff}.pair-pics{align-items:start}</style></head>
 <body>
 <header><h1>LANGUAGE II PARCIAL</h1><p>Grade 3 · Interactive Practice Center</p></header>
-<nav><button onclick="show('home')">HOME</button><button onclick="show('quizzes')">LANGUAGE QUIZZES</button><button onclick="show('verbs')">STUDY VERBS</button><button onclick="show('irregular')">IRREGULAR VERBS</button><button onclick="show('mistakes')">PRACTICE MY MISTAKES</button></nav>
+<nav><button onclick="show('home')">HOME</button><button onclick="show('quizzes')">LANGUAGE QUIZZES</button><button onclick="show('verbs')">STUDY VERBS</button><button onclick="startIrregular()">IRREGULAR VERBS</button><button onclick="show('mistakes')">PRACTICE MY MISTAKES</button></nav>
 <main>
 <section id="home" class="panel"><div class="home-hero"><img src="assets/elias-character.webp" alt="Welcome character"><div class="home-copy"><h2>Welcome, Elías!</h2><p>Practice your Language lessons with touch-friendly activities. Choose an area to begin.</p></div></div><div class="grid">
 <button class="tile" onclick="show('quizzes')"><strong>LANGUAGE QUIZZES</strong>Four exam practice sets</button>
 <button class="tile" onclick="show('verbs')"><strong>STUDY VERBS</strong>See verbs and connect them with pictures</button>
-<button class="tile" onclick="show('irregular')"><strong>IRREGULAR VERBS</strong>Practice present and past forms</button>
+<button class="tile" onclick="startIrregular()"><strong>IRREGULAR VERBS</strong>Practice present and past forms</button>
 <button class="tile" onclick="show('mistakes')"><strong>PRACTICE MY MISTAKES</strong>Review grammar skills step by step</button></div></section>
 <section id="quizzes" class="panel hidden"><h2>Choose an exam</h2><div class="grid" id="quizMenu"></div></section>
 <section id="quiz" class="panel hidden"><div class="small" id="quizTitle"></div><div class="bar"><i id="progress"></i></div><p class="small" id="counter"></p><div id="prompt" class="question"></div><div class="options" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div><button id="next" class="primary hidden" onclick="nextQ()">Continue</button></section>
