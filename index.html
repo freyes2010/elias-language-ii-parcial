@@ -160,11 +160,36 @@ function nextQ(){if(idx<qzlen()-1){idx++;renderQ()}else{document.getElementById(
 const pic='/assets/verb-visual-dictionary.svg';
 document.getElementById('verbGrid').innerHTML='<div class="verbcard" style="grid-column:1/-1"><img src="'+pic+'" alt="Fourteen illustrated verb flashcards" style="width:100%;height:auto;object-fit:contain"></div>'+verbs.map(v=>'<article class="verbcard"><div><h3>'+v[0]+' · '+v[1]+'</h3><p><b>'+v[2]+'</b><br>'+v[3]+'</p></div></article>').join('');
 const practices=[
-["Subject–verb agreement",[["One person (push, pushes) a cart.",["push","pushes"],1],["Some children (join, joins) the group.",["join","joins"],0],["The announcement (tell, tells) why it matters.",["tell","tells"],1],["They (put, puts) up announcements.",["put","puts"],0]]],
-["Present, past and future",[["Congress changed the voting age in 1971.",["Present","Past","Future"],1],["People make decisions by voting.",["Present","Past","Future"],0],["Soon people will vote online.",["Present","Past","Future"],2]]],
-["Helping verbs",[["They have built a home. Helping verb?",["have","built"],0],["She will light the candle. Helping verb?",["will","light"],0],["He should act delighted. Helping verb?",["should","act"],0]]],
-["Pronouns",[["Nancy wanted to make a model. Replace Nancy.",["he","she","they"],1],["The children saw the planets. Replace the children.",["he","she","they"],2],["The model showed the planets. Replace the planets.",["it","them","him"],1]]],
-["Confusing verb pairs",[["We (raise, rise) for the anthem.",["raise","rise"],1],["The song (teaches, learns) us.",["teaches","learns"],0],["(Lie, Lay) your coat on the chair.",["Lie","Lay"],1],["The sun (raises, rises) in the morning.",["raises","rises"],1],["A teacher (teaches, learns) a student.",["teaches","learns"],0]]]
+["Subject–verb agreement",[
+["One person (push, pushes) a cart.",["push","pushes"],1],
+["Some children (join, joins) groups to help their communities.",["join","joins"],0],
+["The announcement (tell, tells) why the project is important.",["tell","tells"],1],
+["Many citizens (attend, attends) government meetings.",["attend","attends"],0]
+]],
+["Present, past and future",[
+["People make important decisions by voting.",["Present","Past","Future"],0],
+["Congress changed the voting age to eighteen in 1971.",["Present","Past","Future"],1],
+["Every four years citizens will choose the President of the United States.",["Present","Past","Future"],2],
+["Soon people will vote on home computers.",["Present","Past","Future"],2]
+]],
+["Helping verbs",[
+["Chim’s family can still follow traditions from Vietnam, too. Helping verb?",["can","follow"],0],
+["They have built a home in New York. Helping verb?",["have","built"],0],
+["She will light the last candle today. Helping verb?",["will","light"],0]
+]],
+["Pronouns",[
+["Anna showed Will where to look. Replace Will.",["him","her","them"],0],
+["Then Will could see the planet, too. Replace Will.",["he","she","they"],0],
+["Later the children saw Jupiter and Mars. Replace the children.",["he","it","they"],2],
+["Nancy wanted to make the model of Jupiter. Replace Nancy.",["he","she","they"],1]
+]],
+["Confusing verb pairs",[
+["We (raise, rise) for “The Star-Spangled Banner.”",["raise","rise"],1],
+["The song (teaches, learns) us about our flag.",["teaches","learns"],0],
+["(Lie, Lay) your coat on the chair.",["Lie","Lay"],1],
+["(Raise, Rise) your hand to salute the flag.",["Raise","Rise"],0],
+["A plaque (lies, lays) next to the flagpole.",["lies","lays"],0]
+]]
 ];
 document.getElementById('practiceMenu').innerHTML=practices.map((p,i)=>'<button class="tile" onclick="startPractice('+i+')"><strong>'+p[0]+'</strong>Practice with short questions</button>').join('');
 function startPractice(i){pi=i;pa=0;ps=0;practiceItems=practices[i][1];show('practice');renderPractice()}
