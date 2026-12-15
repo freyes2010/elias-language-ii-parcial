@@ -231,15 +231,53 @@ function pAnswer(j){if(practiceAnswered)return;practiceAnswered=true;let qIndex=
 function nextPractice(){if(pa<practiceQueue.length-1){pa++;renderPractice();return}if(practiceMissed.length){practiceQueue=practiceMissed;practiceMissed=[];practiceRound++;pa=0;renderPractice();return}document.getElementById('pPrompt').innerHTML='<h2>🎉 Practice completed!</h2><p>You answered every question correctly. Excellent learning!</p>';document.getElementById('pChoices').innerHTML='<button class="primary" onclick="startPractice('+pi+')">Practice again</button><button onclick="show(&quot;mistakes&quot;)">Back to practice topics</button>';let fb=document.getElementById('pFeedback');fb.className='feedback good';fb.textContent='😊 Great job! You have mastered this topic.';document.getElementById('pNext').classList.add('hidden');document.getElementById('pProgress').style.width='100%'}
 
 const irregularItems=[
-["COME","CAME",["COMED","CAME","COMED"],1],
-["DO","DID",["DOED","DID","DONE"],1],
-["SAY","SAID",["SAYED","SAID","SAYS"],1],
-["HAVE","HAD",["HAVED","HAD","HAS"],1],
-["SEE","SAW",["SEED","SAW","SEEN"],1]
+["COME","CAME",["COMED","CAME","COME"]],
+["DO","DID",["DOED","DID","DONE"]],
+["SAY","SAID",["SAYED","SAID","SAYS"]],
+["HAVE","HAD",["HAVED","HAD","HAS"]],
+["SEE","SAW",["SEED","SAW","SEEN"]]
 ];
-let irrQueue=[],irrMissed=[],irrIndex=0,irrRound=1,irrAnswered=false;
-function startIrregular(){irrQueue=irregularItems.map((_,i)=>i);irrMissed=[];irrIndex=0;irrRound=1;show('irregular');renderIrregular()}
-function renderIrregular(){let q=irregularItems[irrQueue[irrIndex]];irrAnswered=false;document.getElementById('irrCounter').textContent=(irrRound===1?'First round':'Reinforcement round '+(irrRound-1))+' · Question '+(irrIndex+1)+' of '+irrQueue.length;document.getElementById('irrProgress').style.width=(irrIndex/irrQueue.length*100)+'%';document.getElementById('irrPrompt').innerHTML='Present: <strong>'+q[0]+'</strong><br>What is the past tense of <strong>'+q[0]+'</strong>?';document.getElementById('irrFeedback').textContent='';document.getElementById('irrFeedback').className='feedback';document.getElementById('irrNext').classList.add('hidden');document.getElementById('irrChoices').innerHTML=q[2].map((a,j)=>'<button onclick="answerIrregular('+j+')">'+a+'</button>').join('')}
-function answerIrregular(j){if(irrAnswered)return;irrAnswered=true;let q=irregularItems[irrQueue[irrIndex]],ok=j===q[3];if(!ok)irrMissed.push(irrQueue[irrIndex]);[...document.querySelectorAll('#irrChoices button')].forEach((b,k)=>{b.disabled=true;if(k===q[3])b.classList.add('correct');else if(k===j)b.classList.add('wrong')});let fb=document.getElementById('irrFeedback');fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'😊 Correct! Well done.':'🙁 Not quite. Let’s try this verb again at the end.';document.getElementById('irrNext').classList.remove('hidden')}
-function nextIrregular(){if(irrIndex<irrQueue.length-1){irrIndex++;renderIrregular();return}if(irrMissed.length){irrQueue=irrMissed;irrMissed=[];irrRound++;irrIndex=0;renderIrregular();return}document.getElementById('irrCounter').textContent='All verbs mastered';document.getElementById('irrProgress').style.width='100%';document.getElementById('irrPrompt').innerHTML='<h2>🎉 Great work, Elías!</h2><p>You know the past forms of all five irregular verbs.</p><p><b>COME → CAME · DO → DID · SAY → SAID · HAVE → HAD · SEE → SAW</b></p>';document.getElementById('irrChoices').innerHTML='<button class="primary" onclick="startIrregular()">Practice again</button><button onclick="show(\'home\')">Home</button>';document.getElementById('irrFeedback').className='feedback good';document.getElementById('irrFeedback').textContent='😊 You mastered all five verbs!';document.getElementById('irrNext').classList.add('hidden')}
+let irrQueue=[],irrMissed=[],irrIndex=0,irrRound=1,irrAnswered=false,irrOptions=[],irrCorrectIndex=-1,irrLastCorrectIndex=-1;
+function startIrregular(){irrQueue=irregularItems.map((_,i)=>i);irrMissed=[];irrIndex=0;irrRound=1;irrLastCorrectIndex=-1;show('irregular');renderIrregular()}
+function renderIrregular(){
+ let q=irregularItems[irrQueue[irrIndex]];
+ irrAnswered=false;
+ irrOptions=[...q[2]].sort(()=>Math.random()-.5);
+ irrCorrectIndex=irrOptions.indexOf(q[1]);
+ if(irrCorrectIndex===irrLastCorrectIndex){
+   const other=irrOptions.findIndex((_,i)=>i!==irrCorrectIndex);
+   [irrOptions[other],irrOptions[irrCorrectIndex]]=[irrOptions[irrCorrectIndex],irrOptions[other]];
+   irrCorrectIndex=other;
+ }
+ irrLastCorrectIndex=irrCorrectIndex;
+ document.getElementById('irrCounter').textContent=(irrRound===1?'First round':'Reinforcement round '+(irrRound-1))+' · Question '+(irrIndex+1)+' of '+irrQueue.length;
+ document.getElementById('irrProgress').style.width=(irrIndex/irrQueue.length*100)+'%';
+ document.getElementById('irrPrompt').innerHTML='Present: <strong>'+q[0]+'</strong><br>What is the past tense of <strong>'+q[0]+'</strong>?';
+ document.getElementById('irrFeedback').textContent='';
+ document.getElementById('irrFeedback').className='feedback';
+ document.getElementById('irrNext').classList.add('hidden');
+ document.getElementById('irrChoices').innerHTML=irrOptions.map((a,j)=>'<button onclick="answerIrregular('+j+')">'+a+'</button>').join('')
+}
+function answerIrregular(j){
+ if(irrAnswered)return;
+ irrAnswered=true;
+ let q=irregularItems[irrQueue[irrIndex]],ok=j===irrCorrectIndex;
+ if(!ok)irrMissed.push(irrQueue[irrIndex]);
+ [...document.querySelectorAll('#irrChoices button')].forEach((b,k)=>{b.disabled=true;if(k===irrCorrectIndex)b.classList.add('correct');else if(k===j)b.classList.add('wrong')});
+ let fb=document.getElementById('irrFeedback');
+ fb.className='feedback '+(ok?'good':'bad');
+ fb.textContent=ok?'😊 Correct! Well done.':'🙁 Not quite. The correct form is '+q[1]+'. We will practice this verb again at the end.';
+ document.getElementById('irrNext').classList.remove('hidden')
+}
+function nextIrregular(){
+ if(irrIndex<irrQueue.length-1){irrIndex++;renderIrregular();return}
+ if(irrMissed.length){irrQueue=irrMissed;irrMissed=[];irrRound++;irrIndex=0;renderIrregular();return}
+ document.getElementById('irrCounter').textContent='All verbs mastered';
+ document.getElementById('irrProgress').style.width='100%';
+ document.getElementById('irrPrompt').innerHTML='<h2>🎉 Great work, Elías!</h2><p>You know the past forms of all five irregular verbs.</p><p><b>COME → CAME · DO → DID · SAY → SAID · HAVE → HAD · SEE → SAW</b></p>';
+ document.getElementById('irrChoices').innerHTML='<button class="primary" onclick="startIrregular()">Practice again</button><button onclick="show(\'home\')">Home</button>';
+ document.getElementById('irrFeedback').className='feedback good';
+ document.getElementById('irrFeedback').textContent='😊 You mastered all five verbs!';
+ document.getElementById('irrNext').classList.add('hidden')
+}
 </script></body></html>
